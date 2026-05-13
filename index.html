@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+    }
+
+    #trigger {
+      padding: 14px 36px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #error {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    #error h1 {
+      font-size: 80px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    #error p {
+      font-size: 20px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="trigger">Click Me</button>
+
+  <div id="error">
+    <h1>404</h1>
+    <p>Error 404 – Page Not Found</p>
+  </div>
+
+  <script>
+    let activated = false;
+
+    document.getElementById('trigger').addEventListener('click', () => {
+      activated = true;
+      document.title = 'Error 404';
+      document.body.style.background = '#000';
+      document.getElementById('trigger').style.display = 'none';
+      document.getElementById('error').style.display = 'flex';
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (!activated) return;
+      e.preventDefault();
+      e.returnValue = '';
+    });
+  </script>
+
+</body>
+</html>
